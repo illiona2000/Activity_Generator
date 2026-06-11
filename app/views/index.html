@@ -1,0 +1,104 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What to do today?</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #667eea;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      main {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 0;
+      }
+      .container {
+        text-align: center;
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        width: 100%;
+      }
+      h1 {
+        color: #333;
+        margin-bottom: 20px;
+      }
+      p {
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 16px;
+      }
+      button {
+        background-color: #667eea;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      button:hover {
+        background-color: #764ba2;
+      }
+      footer {
+        text-align: center;
+        padding: 15px 10px;
+        color: white;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body onload="getRandomActivity()">
+    <main>
+      <div class="container">
+        <h1>What to do today?</h1>
+        <p>Since you can't motivate yourself, this web app will choose what you should do today!</p>
+        <hr class="my-4">
+        <h3 id="activity"></h3>
+        <br>
+        <button onclick="getRandomActivity()">Get Started</button>
+        <br><br>
+        <a href="/features/addActivity/addactivity.html"><button style="margin-left: 10px;">Add Activity</button></a>
+        <a href="/features/activitylist/activitylist.html"><button style="margin-left: 10px;">Activity List</button></a>
+      </div>
+    </main>
+    <footer>
+      <p>© 2023 What to do today? All rights reserved.</p>
+    </footer>
+    <script>
+      //function to get random activity
+      function getRandomActivity(){
+        fetch('/japi/activities/random')
+          .then(response => {
+            if (!response.ok) {
+              return response.text().then(text => {
+                throw new Error(`HTTP ${response.status} ${response.statusText}: ${text || 'No response body'}`);
+              });
+            }
+            return response.json();
+          })
+          .then(data => {
+            document.getElementById('activity').textContent = data.activity;
+          })
+          .catch(error => {
+            console.error('Error fetching activity:', error);
+            document.getElementById('activity').textContent = `Failed to load activity: ${error.message}`;
+          });
+      }
+    </script>
+  </body>
+</html>
